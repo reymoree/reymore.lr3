@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторная работа 3</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 32px;
+      font-size: 0.95rem;
+    }
+
+    section {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    /* ========== Форма ========== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    input {
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgb(37 99 235 / 0.15);
+    }
+
+    input.error {
+      border-color: var(--danger);
+      background: #fef2f2;
+    }
+
+    input.error:focus {
+      box-shadow: 0 0 0 3px rgb(220 38 38 / 0.15);
+    }
+
+    .error-msg {
+      font-size: 0.8rem;
+      color: var(--danger);
+      min-height: 1.2em;
+      margin-top: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-hover);
+    }
+
+    /* ========== Таблица ========== */
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    thead {
+      background: #f1f5f9;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px;
+      color: var(--muted);
+    }
+
+    /* ========== Слайдер ========== */
+    .slider-section {
+      overflow: hidden;
+    }
+
+    .slider-container {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.12);
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      height: 360px;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    /* Картинка на весь слайд */
+    .slide img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    /* Затемнение для читаемости текста */
+    .slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.4) 100%);
+      z-index: 1;
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      padding: 24px 32px;
+    }
+
+    .slide h3 {
+      font-size: 1.85rem;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 8px rgb(0 0 0 / 0.5);
+    }
+
+    .slide p {
+      font-size: 1.05rem;
+      max-width: 440px;
+      opacity: 0.95;
+      text-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+    }
+
+    .slider-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .nav-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      color: var(--text);
+    }
+
+    .nav-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .dot.active {
+      background: var(--primary);
+      transform: scale(1.25);
+    }
+
+    .auto-info {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Лабораторная работа 3</h1>
+    <p class="subtitle">Интерактивная таблица + собственный слайдер</p>
+
+    <!-- ==================== ЗАДАНИЕ 1 ==================== -->
+    <section>
+      <h2>Задание 1. Управление данными таблицы</h2>
+
+      <form id="dataForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Имя</label>
+            <input type="text" id="name" name="name" placeholder="Иван Иванов" autocomplete="name">
+            <div class="error-msg" id="nameError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="ivan@example.com" autocomplete="email">
+            <div class="error-msg" id="emailError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" placeholder="+7 999 123-45-67" autocomplete="tel">
+            <div class="error-msg" id="phoneError"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Добавить</button>
+        </div>
+      </form>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Имя</th>
+              <th>Email</th>
+              <th>Телефон</th>
+              <th style="width: 110px;">Действие</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- строки добавляются динамически -->
+          </tbody>
+        </table>
+        <div class="empty-state" id="emptyState" style="display: none;">
+          Таблица пуста. Добавьте первую запись.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ЗАДАНИЕ 2 ==================== -->
+    <section class="slider-section">
+      <h2>Задание 2. Собственный слайдер</h2>
+
+      <div class="slider-container">
+        <div class="slides" id="slides">
+          <!-- Слайд 1 -->
+          <div class="slide">
+            <img src="https://www.proplan.ru/sites/default/files/styles/image_576/public/2023-08/46.jpg?itok=XwhwHsQ2" alt="Горы и природа">
+            <div class="slide-content">
+              <h3>Собачка</h3>
+              <p>Доберман</p>
+            </div>
+          </div>
+
+          <!-- Слайд 2 -->
+          <div class="slide">
+            <img src="https://avatars.mds.yandex.net/i?id=1144c163568189413d0e024e8fb1990c_l-12926369-images-thumbs&n=13" alt="Город">
+            <div class="slide-content">
+              <h3>Собачка</h3>
+              <p>Тойтерьер</p>
+            </div>
+          </div>
+
+          <!-- Слайд 3 -->
+          <div class="slide">
+            <img src="https://s0.rbk.ru/v6_top_pics/media/img/5/99/346977901603995.webp" alt="Животные">
+            <div class="slide-content">
+              <h3>Собачка</h3>
+              <p>Чихуахуа</p>
+            </div>
+          </div>
+
+          <!-- Слайд 4 -->
+          <div class="slide">
+            <img src="https://avatars.mds.yandex.net/i?id=847df51dbd1bf90e1974d83d6af78b34_l-12420990-images-thumbs&n=13" alt="Путешествия">
+            <div class="slide-content">
+              <h3>Собачка</h3>
+              <p>Герман</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-nav">
+        <button class="nav-btn" id="prevBtn" aria-label="Назад">‹</button>
+        <div class="dots" id="dots"></div>
+        <button class="nav-btn" id="nextBtn" aria-label="Вперёд">›</button>
+      </div>
+      <p class="auto-info">Автопереключение каждые 5 секунд</p>
+    </section>
+  </div>
+
+  <script>
+    // ==================== ЗАДАНИЕ 1: Таблица + localStorage ====================
+
+    const STORAGE_KEY = 'lab3_table_data';
+
+    // Начальные данные (как будто из ЛР1)
+    const defaultData = [
+      { id: 1, name: 'Анна Смирнова', email: 'anna@mail.ru', phone: '+7 916 111-22-33' },
+      { id: 2, name: 'Пётр Иванов', email: 'petr@yandex.ru', phone: '+7 903 444-55-66' },
+      { id: 3, name: 'Мария Козлова', email: 'maria@gmail.com', phone: '+7 926 777-88-99' }
+    ];
+
+    let tableData = [];
+    let nextId = 4;
+
+    // Загрузка из localStorage
+    function loadData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          tableData = JSON.parse(saved);
+          // Находим максимальный id
+          nextId = tableData.reduce((max, row) => Math.max(max, row.id), 0) + 1;
+        } catch (e) {
+          tableData = [...defaultData];
+        }
+      } else {
+        tableData = [...defaultData];
+      }
+      renderTable();
+    }
+
+    // Сохранение в localStorage
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tableData));
+    }
+
+    // Отрисовка таблицы
+    function renderTable() {
+      const tbody = document.getElementById('tableBody');
+      const emptyState = document.getElementById('emptyState');
+
+      tbody.innerHTML = '';
+
+      if (tableData.length === 0) {
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+
+      tableData.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${escapeHtml(row.name)}</td>
+          <td>${escapeHtml(row.email)}</td>
+          <td>${escapeHtml(row.phone)}</td>
+          <td>
+            <button class="btn btn-danger" data-id="${row.id}">Удалить</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Навешиваем обработчики удаления
+      tbody.querySelectorAll('.btn-danger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.id);
+          deleteRow(id);
+        });
+      });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Удаление строки
+    function deleteRow(id) {
+      tableData = tableData.filter(row => row.id !== id);
+      saveData();
+      renderTable();
+    }
+
+    // Валидация
+    function validateForm() {
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const phoneInput = document.getElementById('phone');
+
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+      const phoneError = document.getElementById('phoneError');
+
+      let isValid = true;
+
+      // Сброс предыдущих ошибок
+      [nameInput, emailInput, phoneInput].forEach(el => el.classList.remove('error'));
+      nameError.textContent = '';
+      emailError.textContent = '';
+      phoneError.textContent = '';
+
+      // Имя
+      if (!nameInput.value.trim()) {
+        nameInput.classList.add('error');
+        nameError.textContent = 'Поле обязательно для заполнения';
+        isValid = false;
+      }
+
+      // Email
+      const emailValue = emailInput.value.trim();
+      if (!emailValue) {
+        emailInput.classList.add('error');
+        emailError.textContent = 'Поле обязательно для заполнения';
+        isValid = false;
+      } else {
+        // Простая проверка: есть @ и домен с точкой
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailValue)) {
+          emailInput.classList.add('error');
+          emailError.textContent = 'Введите корректный email (например, user@mail.ru)';
+          isValid = false;
+        }
+      }
+
+      // Телефон
+      if (!phoneInput.value.trim()) {
+        phoneInput.classList.add('error');
+        phoneError.textContent = 'Поле обязательно для заполнения';
+        isValid = false;
+      }
+
+      return isValid;
+    }
+
+    // Обработка формы
+    document.getElementById('dataForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      if (!validateForm()) return;
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      tableData.push({
+        id: nextId++,
+        name,
+        email,
+        phone
+      });
+
+      saveData();
+      renderTable();
+
+      // Очистка формы
+      this.reset();
+      document.getElementById('name').focus();
+    });
+
+    // При вводе убираем ошибку
+    ['name', 'email', 'phone'].forEach(id => {
+      document.getElementById(id).addEventListener('input', function () {
+        this.classList.remove('error');
+        document.getElementById(id + 'Error').textContent = '';
+      });
+    });
+
+    // ==================== ЗАДАНИЕ 2: Слайдер ====================
+
+    const slidesEl = document.getElementById('slides');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsContainer = document.getElementById('dots');
+
+    const totalSlides = slidesEl.children.length;
+    let currentIndex = 0;
+    let autoTimer = null;
+    const AUTO_DELAY = 5000;
+
+    // Создаём точки
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    }
+
+    function updateSlider() {
+      slidesEl.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+      // Обновляем точки
+      document.querySelectorAll('.dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    function goToSlide(index) {
+      currentIndex = index;
+      updateSlider();
+      restartAuto();
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      updateSlider();
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+      updateSlider();
+    }
+
+    function startAuto() {
+      autoTimer = setInterval(nextSlide, AUTO_DELAY);
+    }
+
+    function stopAuto() {
+      clearInterval(autoTimer);
+    }
+
+    function restartAuto() {
+      stopAuto();
+      startAuto();
+    }
+
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      restartAuto();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      restartAuto();
+    });
+
+    // Пауза при наведении
+    const sliderContainer = document.querySelector('.slider-container');
+    sliderContainer.addEventListener('mouseenter', stopAuto);
+    sliderContainer.addEventListener('mouseleave', startAuto);
+
+    // Запуск
+    loadData();
+    startAuto();
+  </script>
+</body>
+</html>
